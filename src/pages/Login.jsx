@@ -12,9 +12,11 @@ import {
   InputAdornment
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <Box
@@ -108,6 +110,7 @@ export default function LoginPage() {
                 size="large"
                 sx={{ mt: 2 }}
                 type="submit"
+                onClick={() => navigate('/admin')}
               >
                 Login
               </Button>
@@ -117,8 +120,12 @@ export default function LoginPage() {
                   variant="body2"
                   color="primary"
                   sx={{ cursor: "pointer", textDecoration: "none" }}
+                
                 >
-                  Forgot your password?
+                  <Button   onClick={() => navigate('/forgotpassword')}>
+  Forgot your password?
+                  </Button>
+                
                 </Typography>
               </Box>
             </form>

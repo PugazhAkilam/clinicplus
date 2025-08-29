@@ -18,12 +18,15 @@ import Report from '../components/Report';
 import VisitHis from '../components/VisitHis';
 import LoginPage from '../pages/Login';
 import ForgotPassword from '../pages/ForgotPassword';
-
+import PatientsList from '../components/PatientList';
+import AppointmentStep1 from '../components/Appointment/Step1';
+import AppointmentStep2 from '../components/Appointment/Step2';
+import AppointmentStep3 from '../components/Appointment/Step3';
 const AppRoutes = () => {
   return (
     <Routes>
       {/* Public Routes */}
-      <Route path="/" element={<AdminLayout />} />
+      <Route path="/" element={<LoginPage />} />
       <Route path="/login" element={<LoginPage />} />
        <Route path="/forgotpassword" element={<ForgotPassword />} />
       <Route path="/401" element={<Unauthorized />} />
@@ -33,10 +36,14 @@ const AppRoutes = () => {
         {/* <Route element={<ProtectedRoute />}> */}
           <Route index element={<WelcomeDashboard />} />
           <Route path="appointment" element={<Appointment />} />
+             <Route path="appointment-step1" element={<AppointmentStep1 />} />
+                <Route path="appointment-step2" element={<AppointmentStep2 />} />
+                   <Route path="appointment-step3" element={<AppointmentStep3 />} />
           <Route path="newpatient" element={<NewPatient />} />
           <Route path="regpatient" element={<RegPatient />} />
           <Route path="visitorhistory" element={<VisitHis />} />
           <Route path="report" element={<Report />} />
+              <Route path="2" element={<PatientsList />} />
         
       
       </Route>

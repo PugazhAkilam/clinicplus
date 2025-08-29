@@ -5,11 +5,11 @@ import {
   Typography,
   TextField,
   Button,
-  Link,
   IconButton,
   InputAdornment
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import {Link,useNavigate} from 'react-router-dom';
 
 function ForgotPasswordAndReset() {
   // page: "email" (stage 1), "reset" (stage 2)
@@ -20,6 +20,7 @@ function ForgotPasswordAndReset() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const navigate = useNavigate();
 
   // Handler for "Send request"
   const handleSendRequest = (e) => {
@@ -106,7 +107,7 @@ function ForgotPasswordAndReset() {
                 >
                   Send Request
                 </Button>
-                <Link href="login.html" variant="body2" fontWeight="bold">
+                <Link to="/login" variant="body2" fontWeight="bold">
                   Return to login
                 </Link>
               </Box>
@@ -182,11 +183,12 @@ function ForgotPasswordAndReset() {
                   variant="contained"
                   color="primary"
                   sx={{ mt: 2, fontWeight: "bold" }}
+                  onClick={() => navigate('/login')}
                 >
                   Reset Password
                 </Button>
                 <Box textAlign="center" pt={2}>
-                  <Link href="login.html" variant="body2">
+                  <Link to="/login" variant="body2">
                     Return to Login
                   </Link>
                 </Box>

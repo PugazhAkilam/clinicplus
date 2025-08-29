@@ -5,7 +5,7 @@ import ExpandMore from '@mui/icons-material/ExpandMore';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getMenuItems } from './MenuItems';
 import { useState } from 'react';
-import  logo from '../../assets/logot.png';
+import  logo from '../../assets/logo2.svg';
 
 const SideDrawer = ({ handleLogout, isDarkMode, isMobile, setMobileOpen,user,loading }) => {
   const navigate = useNavigate();
@@ -27,7 +27,7 @@ const SideDrawer = ({ handleLogout, isDarkMode, isMobile, setMobileOpen,user,loa
       <Box sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 1, bgcolor: isDarkMode ? "rgb(39, 39, 39)" : "GrayText" }}>
         <img src={logo} alt="ZEAL Logo" style={{ width: 34, height: 33 }} />
         <Typography variant="h6" sx={{ fontWeight: 'bold', color: "white" }}>
-          ZEAL Travels
+         Clinic Plus
         </Typography>
       </Box>
 

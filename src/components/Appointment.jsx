@@ -1,314 +1,324 @@
-import React from "react";
+
+
+import React, { useState, useMemo } from "react";
 import {
   Box,
-  Button,
-  Divider,
-  Grid,
-  Paper,
   Typography,
-  Stack,
+  Button,
   IconButton,
+  TextField,
+  InputAdornment,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Avatar,
+  Popover,
 } from "@mui/material";
-import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
-import CameraAltIcon from "@mui/icons-material/CameraAlt";
-import ShowChartIcon from "@mui/icons-material/ShowChart";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import AddIcon from "@mui/icons-material/Add";
+import SearchIcon from "@mui/icons-material/Search";
+import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import CloseIcon from "@mui/icons-material/Close";
+import EventAvailableIcon from "@mui/icons-material/EventAvailable";
 
- function Appointment() {
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFns";
+import { StaticDatePicker } from "@mui/x-date-pickers/StaticDatePicker";
+import { useNavigate } from "react-router-dom";
+
+const dummyAppointments = [
+  {
+    id: "P001",
+    photo: "https://randomuser.me/api/portraits/women/65.jpg",
+    phone: "9994403456",
+    name: "Rakshita",
+    age: 35,
+    doctor: "Ram",
+    date: new Date(2025, 8, 25),
+    bp: "118/77",
+    bmi: 22.1,
+  },
+  {
+    id: "P002",
+    photo: "https://randomuser.me/api/portraits/men/32.jpg",
+    phone: "9876543210",
+    name: "Amit",
+    age: 28,
+    doctor: "Sita",
+    date: new Date(2025, 8, 26),
+    bp: "120/80",
+    bmi: 24.3,
+  },
+  {
+    id: "P003",
+    photo: "https://randomuser.me/api/portraits/women/44.jpg",
+    phone: "9988776655",
+    name: "Nina",
+    age: 40,
+    doctor: "Radha",
+    date: new Date(2025, 8, 25),
+    bp: "130/85",
+    bmi: 25.7,
+  },
+  {
+    id: "P004",
+    photo: "https://randomuser.me/api/portraits/men/12.jpg",
+    phone: "9911223344",
+    name: "Karan",
+    age: 50,
+    doctor: "Ram",
+    date: new Date(2025, 8, 27),
+    bp: "125/78",
+    bmi: 27.2,
+  },
+  {
+    id: "P005",
+    photo: "https://randomuser.me/api/portraits/women/23.jpg",
+    phone: "9994403456",
+    name: "Rakshita",
+    age: 35,
+    doctor: "Ram",
+    date: new Date(2025, 8, 25),
+    bp: "110/70",
+    bmi: 21.0,
+  },
+  {
+    id: "P006",
+    photo: "https://randomuser.me/api/portraits/men/11.jpg",
+    phone: "9990001112",
+    name: "Raj",
+    age: 29,
+    doctor: "Sita",
+    date: new Date(2025, 8, 26),
+    bp: "115/75",
+    bmi: 23.5,
+  },
+  {
+    id: "P007",
+    photo: "https://randomuser.me/api/portraits/women/68.jpg",
+    phone: "9876501234",
+    name: "Maya",
+    age: 43,
+    doctor: "Radha",
+    date: new Date(2025, 8, 27),
+    bp: "130/82",
+    bmi: 26.1,
+  },
+  {
+    id: "P008",
+    photo: "https://randomuser.me/api/portraits/men/54.jpg",
+    phone: "9988112233",
+    name: "Suresh",
+    age: 37,
+    doctor: "Ram",
+    date: new Date(2025, 8, 25),
+    bp: "120/76",
+    bmi: 24.7,
+  },
+  {
+    id: "P009",
+    photo: "https://randomuser.me/api/portraits/women/72.jpg",
+    phone: "9844225566",
+    name: "Leena",
+    age: 33,
+    doctor: "Sita",
+    date: new Date(2025, 8, 26),
+    bp: "118/74",
+    bmi: 22.4,
+  },
+  {
+    id: "P010",
+    photo: "https://randomuser.me/api/portraits/men/41.jpg",
+    phone: "9900123456",
+    name: "Arjun",
+    age: 31,
+    doctor: "Radha",
+    date: new Date(2025, 8, 27),
+    bp: "122/79",
+    bmi: 24.0,
+  },
+];
+
+const Appointment = () => {
+  const [searchPhone, setSearchPhone] = useState("");
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const navigate = useNavigate();
+  const handleDateClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const filteredAppointments = useMemo(() => {
+    return dummyAppointments.filter((app) => {
+      const phoneMatch = app.phone.includes(searchPhone);
+      const dateMatch = selectedDate
+        ? app.date.toDateString() === selectedDate.toDateString()
+        : true;
+      return phoneMatch && dateMatch;
+    });
+  }, [searchPhone, selectedDate]);
+
+  const open = Boolean(anchorEl);
+  const id = open ? "calendar-popover" : undefined;
+
   return (
-    <Box
-      sx={{
-        bgcolor: "#f8fafc",
-      
-        fontFamily: "'Roboto', sans-serif",
-  
-        p: 3,
-      }}
-    >
-      <Box
-        sx={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          backgroundColor: "white",
-          p: 4,
-          borderRadius: 2,
-          boxShadow: 3,
-        }}
-      >
-        {/* Header */}
-        <Box borderBottom={1} borderColor="grey.200" pb={3} mb={3}>
-          <Typography variant="h4" fontWeight="bold" color="text.primary">
-            Appointment
-          </Typography>
-          <Typography variant="body2" color="text.secondary" mt={1}>
-            Add an appointment{" "}
-            <Box component="span" fontWeight="600">
-              (Step 2 of 3)
-            </Box>
-          </Typography>
-          <Typography variant="body2" color="text.secondary" mt={1}>
-            Rakshita | Mob: 9994403456 | Age: 35 | Doc: Ram | App: 25-Sep - 10:00
-            Am
-          </Typography>
-        </Box>
+    <Box sx={{ bgcolor: "#f3f4f6", minHeight: "100vh", fontFamily: "Roboto, sans-serif", py: 8, px: 2 }}>
+      <Typography variant="h5" fontWeight="bold" mb={3} color="text.primary">
+        Appointment
+      </Typography>
 
-        {/* Main Content */}
-        <Box>
-          <Typography variant="h6" fontWeight="600" mb={2}>
-            Patient Vital Update
-          </Typography>
-          <Stack direction="row" spacing={2} mb={4}>
-            <Button
-              variant="contained"
-              color="primary"
-              sx={{ bgcolor: "blue.100", color: "blue.700", textTransform: "none" }}
-            >
-              Capture Now
-            </Button>
-            <Button
-              variant="outlined"
-              sx={{
-                bgcolor: "grey.100",
-                color: "grey.700",
-                textTransform: "none",
-                borderColor: "grey.300",
-                "&:hover": { bgcolor: "grey.200" },
-              }}
-            >
-              Capture Later
-            </Button>
-          </Stack>
-
-          <Grid container spacing={4}>
-            {/* How to take assessment */}
-            <Grid item xs={12} md={4}>
-              <Typography variant="subtitle1" fontWeight="600" gutterBottom>
-                How to take assessment
-              </Typography>
-              <Box component="ol" sx={{ pl: 3, color: "text.secondary", fontSize: 14 }}>
-                <li>Ensure good lighting for clear visibility.</li>
-                <li>Position your device's camera so it's level with your eyes.</li>
-                <li>Avoid talking or moving your head.</li>
-              </Box>
-              <Typography variant="body2" color="text.secondary" mt={3}>
-                Click <b>START</b> to take a 30 seconds face scan and get insights into
-                your health.
-              </Typography>
-            </Grid>
-
-            {/* Camera/Scan Panel */}
-            <Grid item xs={12} md={4} sx={{ textAlign: "center" }}>
-              <Box
-                sx={{
-                  position: "relative",
-                  maxWidth: 360,
-                  mx: "auto",
-                  bgcolor: "grey.100",
-                  borderRadius: 2,
-                  p: 2,
-                }}
-              >
-                {/* Red border corners */}
-                <Box
-                  sx={{
-                    position: "absolute",
-                    top: 16,
-                    left: 16,
-                    borderTop: "4px solid red",
-                    borderLeft: "4px solid red",
-                    width: 64,
-                    height: 64,
-                    borderTopLeftRadius: 16,
-                  }}
-                />
-                <Box
-                  sx={{
-                    position: "absolute",
-                    top: 16,
-                    right: 16,
-                    borderTop: "4px solid red",
-                    borderRight: "4px solid red",
-                    width: 64,
-                    height: 64,
-                    borderTopRightRadius: 16,
-                  }}
-                />
-                <Box
-                  sx={{
-                    position: "absolute",
-                    bottom: 16,
-                    left: 16,
-                    borderBottom: "4px solid red",
-                    borderLeft: "4px solid red",
-                    width: 64,
-                    height: 64,
-                    borderBottomLeftRadius: 16,
-                  }}
-                />
-                <Box
-                  sx={{
-                    position: "absolute",
-                    bottom: 16,
-                    right: 16,
-                    borderBottom: "4px solid red",
-                    borderRight: "4px solid red",
-                    width: 64,
-                    height: 64,
-                    borderBottomRightRadius: 16,
-                  }}
-                />
-
-                <Box
-                  sx={{
-                    height: 384,
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    // background: "#ececec",
-                  }}
-                >
-                  {/* Placeholder for camera feed */}
-                </Box>
-
-                <Box
-                  sx={{
-                    position: "absolute",
-                    bottom: 16,
-                    left: 16,
-                    right: 16,
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    px: 2,
-                  }}
-                >
-                  <InfoOutlinedIcon fontSize="medium" color="disabled" />
-                  <Button variant="contained" size="small">
-                    Scan
-                  </Button>
-                  <CameraAltIcon fontSize="medium" color="disabled" />
-                </Box>
-              </Box>
-
-              <Box
-                sx={{
-                  mt: 2,
-                  maxWidth: 360,
-                  mx: "auto",
-                  border: 1,
-                  borderColor: "grey.300",
-                  borderRadius: 2,
-                  bgcolor: "background.paper",
-                }}
-              >
-                <Box sx={{ display: "flex" }}>
-                  <Box
-                    sx={{
-                      width: "50%",
-                      p: 2,
-                      borderRight: 1,
-                      borderColor: "grey.300",
-                      textAlign: "center",
-                      bgcolor: "grey.100",
-                    }}
-                  >
-                    <Typography variant="body2" color="text.secondary">
-                      Pulse
-                    </Typography>
-                  </Box>
-                  <Box sx={{ width: "50%", p: 2, textAlign: "center" }}>
-                    <Typography variant="body2" color="text.secondary">
-                      Blood Pressure
-                    </Typography>
-                  </Box>
-                </Box>
-                <Box sx={{ p: 3, textAlign: "center", color: "text.disabled", fontSize: 14 }}>
-                  Position your face in front of the camera
-                </Box>
-              </Box>
-            </Grid>
-
-            {/* Patient Vital Info */}
-            <Grid item xs={12} md={4}>
-              <Paper
-                elevation={1}
-                sx={{ p: 3, borderRadius: 2, border: 1, borderColor: "grey.300" }}
-              >
-                <Typography variant="subtitle1" fontWeight="600" gutterBottom>
-                  Patient Vital Info
-                </Typography>
-                <Typography variant="caption" color="text.secondary" mb={3}>
-                  (Updated on 25-Jul-2025)
-                </Typography>
-                <Stack spacing={3}>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <ShowChartIcon color="primary" />
-                    <Typography variant="body2" fontWeight="500" color="text.primary">
-                      Blood Pressure
-                    </Typography>
-                  </Box>
-                  <Divider />
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <FavoriteBorderIcon color="primary" />
-                    <Typography variant="body2" fontWeight="500" color="text.primary">
-                      Pulse
-                    </Typography>
-                  </Box>
-                  <Divider />
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <PeopleOutlineIcon color="primary" />
-                    <Typography variant="body2" fontWeight="500" color="text.primary">
-                      Respiratory rate
-                    </Typography>
-                  </Box>
-                  <Divider />
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    <PersonOutlineIcon color="primary" />
-                    <Typography variant="body2" fontWeight="500" color="text.primary">
-                      Stress Level
-                    </Typography>
-                  </Box>
-                </Stack>
-              </Paper>
-            </Grid>
-          </Grid>
-        </Box>
-
-        {/* Footer */}
-        <Box
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3} flexWrap="wrap" gap={2}>
+        <Typography variant="h6" fontWeight={600} color="text.secondary">
+          Patients List
+        </Typography>
+        <Button
+          variant="contained"
+          color="primary"
+          startIcon={<AddIcon />}
           sx={{
-            mt: 6,
-            pt: 3,
-            borderTop: 1,
-            borderColor: "grey.200",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
+            bgcolor: "#1e3a8a",
+            "&:hover": { bgcolor: "#1e40af" },
+            textTransform: "none",
+            borderRadius: 2,
+            px: 2,
+            py: 1,
           }}
+          onClick={() =>  navigate('/admin/appointment-step1')}
         >
-          <Button
-            variant="outlined"
-            sx={{ textTransform: "none", color: "text.primary" }}
-          >
-            Back
-          </Button>
-          <Box sx={{ display: "flex", gap: 2 }}>
-            <Button
-              variant="outlined"
-              sx={{ textTransform: "none", color: "text.primary" }}
-            >
-              Cancel
-            </Button>
-            <Button variant="contained" color="primary" sx={{ textTransform: "none" }}>
-              Skip &amp; Continue
-            </Button>
-          </Box>
-        </Box>
+          New Patient
+        </Button>
       </Box>
+
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={4} flexWrap="wrap" gap={2}>
+        <TextField
+          variant="outlined"
+          placeholder="Search Phone number"
+          size="small"
+          sx={{ width: { xs: "100%", sm: "33%" } }}
+          value={searchPhone}
+          onChange={(e) => setSearchPhone(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon color="action" />
+              </InputAdornment>
+            ),
+          }}
+        />
+
+        <Button
+          variant="outlined"
+          sx={{
+            borderColor: "#d1d5db",
+            borderRadius: 2,
+            textTransform: "none",
+            color: "text.primary",
+            px: 2,
+            py: 1,
+            display: "flex",
+            alignItems: "center",
+            gap: 0.5,
+            width: { xs: "100%", sm: "auto" },
+          }}
+          aria-describedby={id}
+          onClick={handleDateClick}
+        >
+          <CalendarTodayIcon sx={{ color: "text.secondary" }} />
+          {selectedDate ? selectedDate.toLocaleDateString() : "Today's Appointment"}
+          <ArrowDropDownIcon sx={{ color: "text.secondary" }} />
+        </Button>
+
+        <Popover
+          id={id}
+          open={open}
+          anchorEl={anchorEl}
+          onClose={handleClose}
+          anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+        >
+          <LocalizationProvider dateAdapter={AdapterDateFns}>
+            <StaticDatePicker
+              displayStaticWrapperAs="desktop"
+              openTo="day"
+              value={selectedDate}
+              onChange={(newDate) => {
+                setSelectedDate(newDate);
+                handleClose();
+              }}
+              maxDate={new Date()}
+              renderInput={(params) => <TextField {...params} />}
+            />
+          </LocalizationProvider>
+        </Popover>
+      </Box>
+
+      <TableContainer sx={{ bgcolor: "white", borderRadius: 2, boxShadow: 3 }}>
+        <Table>
+          <TableHead sx={{ bgcolor: "#f9fafb" }}>
+            <TableRow>
+              {[
+                "Patient ID",
+                "Photo",
+                "Phone number",
+                "Name",
+                "Age",
+                "Doctor",
+                "Date",
+                "BP",
+                "BMI",
+                "Actions",
+              ].map((headCell) => (
+                <TableCell
+                  key={headCell}
+                  sx={{ fontWeight: "medium", color: "text.secondary", p: 2, fontSize: 14 }}
+                >
+                  {headCell}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {filteredAppointments.map((app) => (
+              <TableRow hover key={app.id}>
+                <TableCell sx={{ color: "#2563eb", fontWeight: "medium", p: 2, fontSize: 14 }}>
+                  {app.id}
+                </TableCell>
+                <TableCell sx={{ p: 2 }}>
+                  <Avatar alt={app.name} src={app.photo} sx={{ width: 40, height: 40 }} />
+                </TableCell>
+                <TableCell sx={{ p: 2, fontSize: 14, color: "text.secondary" }}>{app.phone}</TableCell>
+                <TableCell sx={{ p: 2, fontSize: 14, color: "text.secondary" }}>{app.name}</TableCell>
+                <TableCell sx={{ p: 2, fontSize: 14, color: "text.secondary" }}>{app.age}</TableCell>
+                <TableCell sx={{ p: 2, fontSize: 14, color: "text.secondary" }}>{app.doctor}</TableCell>
+                <TableCell sx={{ p: 2, fontSize: 14, color: "text.secondary" }}>{app.date.toLocaleDateString()}</TableCell>
+                <TableCell sx={{ p: 2, fontSize: 14, color: "text.secondary" }}>{app.bp}</TableCell>
+                <TableCell sx={{ p: 2, fontSize: 14, color: "text.secondary" }}>{app.bmi}</TableCell>
+                <TableCell sx={{ p: 2 }}>
+                  <IconButton color="primary" aria-label="appointment">
+                    <EventAvailableIcon />
+                  </IconButton>
+                </TableCell>
+              </TableRow>
+            ))}
+
+            {filteredAppointments.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={10} align="center" sx={{ p: 3, color: "text.secondary" }}>
+                  No appointments found.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </Box>
   );
-}
+};
 
 export default Appointment;
